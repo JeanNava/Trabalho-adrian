@@ -1,0 +1,25 @@
+apiVersion: apps/v1 # Versão da API do Kubernetes para Deployments.
+kind: Deployment # Define o tipo de objeto como Deployment.
+metadata:
+  name: grafana # Nome deste Deployment.
+spec:
+  replicas: 1 # Quantidade de réplicas (pods) que queremos rodando.
+  selector: # Seletor para encontrar os pods gerenciados por este Deployment.
+    matchLabels:
+      app: grafana # Corresponde aos pods com a etiqueta 'app: grafana'.
+  template: # Modelo (template) para a criação dos pods.
+    metadata:
+      labels:
+        app: grafana # Etiqueta que será aplicada aos pods criados.
+    spec: # Especificação dos containers dentro do pod.
+      containers:
+      - name: grafana # Nome do container dentro do pod.
+        image: grafana/grafana:latest # Imagem Docker que será usada.
+        ports:
+        - containerPort: 3000 # Porta que o container expõe.
+        # Variáveis de ambiente para o sub-caminho
+        env: # Define variáveis de ambiente para o container.
+        - name: GF_SERVER_ROOT_URL # Nome da variável de ambiente (URL raiz do Grafana).
+          value: /grafana # Valor da variável (define o sub-caminho /grafana).
+        - name: GF_SERVER_SERVE_FROM_SUB_PATH # Nome da variável (servir a partir de um sub-caminho).
+          value: "true" # Habilita o serviço a partir do sub-caminho definido acima.

@@ -1,0 +1,11 @@
+apiVersion: v1 # Versão da API do Kubernetes.
+kind: Service # Define o tipo de objeto como Service.
+metadata:
+  name: grafana # Nome do Service (para o Grafana).
+spec:
+  type: NodePort # Expõe o serviço em uma porta estática em cada nó do cluster.
+  ports:
+  - port: 3000 # Porta que o serviço expõe internamente no cluster.
+    targetPort: 3000 # Porta do container (pod) para onde o tráfego será enviado.
+  selector: # Seleciona os pods que receberão o tráfego.
+    app: grafana # Encaminha o tráfego para pods com a etiqueta 'app: grafana'.

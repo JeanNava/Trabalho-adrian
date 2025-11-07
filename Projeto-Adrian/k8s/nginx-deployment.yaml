@@ -1,0 +1,20 @@
+apiVersion: apps/v1 # versão da API do Kubernetes
+kind: Deployment # Aqui definimos o tipo de objeto Deployment
+metadata:
+  name: nginx # Nome do Deployment.
+spec:
+  replicas: 1 # Quantidade de réplicas
+  selector: # Inicio da configuração do Seletor
+    matchLabels:
+      app: nginx # O seletor irá buscar os templates tendo a etiqueta com o valor app: nginx que a gente definiu
+  template:
+    metadata:
+      labels:
+        app: nginx #Aqui definimos a etiqueta
+    spec: # Quais containers devem rodar dentro do Pod.
+      containers:
+        - name: nginx # Imagem Docker que vamos usar.
+          image: nginx-proxy:latest
+          imagePullPolicy: Never # Usar apenas a imagem local
+          ports:
+          - containerPort: 80 # Porta que vamos expor

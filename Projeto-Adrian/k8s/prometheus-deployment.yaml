@@ -1,0 +1,38 @@
+apiVersion: apps/v1 # Versão da API do Kubernetes para Deployments.
+kind: Deployment # Define o tipo de objeto como Deployment.
+metadata:
+  name: prometheus # Nome do Deployment (Prometheus).
+spec:
+  replicas: 1 # Quantidade de réplicas (pods) desejadas.
+  selector: # Seletor para encontrar os pods que este Deployment gerencia.
+    matchLabels:
+      app: prometheus # Corresponde aos pods com a etiqueta 'app: prometheus'.
+  template: # Modelo (template) para a criação dos pods.
+    metadata:
+      labels:
+        app: prometheus # Etiqueta aplicada aos pods criados.
+    spec: # Especificação dos containers dentro do pod.
+      containers:
+      - name: prometheus # Nome do container.
+        image: prom/prometheus:latest # Imagem Docker a ser usada.
+        ports:
+        - containerPort: 9090 # Porta que o container expõe (porta web do Prometheus).
+        volumeMounts: # Define onde montar volumes dentro do container.
+        - name: prometheus-config-volume # Nome do volume a ser montado (definido abaixo).
+          mountPath: /etc/prometheus # Caminho dentro do container onde o volume será montado.
+      volumes: # Define os volumes disponíveis para o pod.
+      - name: prometheus-config-volume # Nome do volume (deve corresponder ao volumeMount).
+        configMap: # Tipo do volume: usa um ConfigMap.
+          name: prometheus-config # Nome do ConfigMap a ser usado (definido em 'prometheus-config.yaml').
+--- # Separador de documentos YAML (início de um novo recurso).
+apiVersion: v1 # Versão da API do Kubernetes.
+kind: Service # Define o tipo de objeto como Service.
+metadata:
+  name: prometheus # Nome do Service (para o Prometheus).
+spec:
+  type: NodePort # Expõe o serviço em uma porta estática em cada nó.
+  ports:
+  - port: 9090 # Porta que o serviço expõe internamente no cluster.
+    targetPort: 9090 # Porta do container (pod) para onde o tráfego será enviado.
+  selector: # Seleciona os pods que receberão o tráfego.
+    app: prometheus # Encaminha para pods com a etiqueta 'app: prometheus'.

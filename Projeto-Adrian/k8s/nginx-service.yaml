@@ -1,0 +1,12 @@
+apiVersion: v1 # Versão da API do Kubernetes.
+kind: Service # Aqui definimos o tipo de objeto Service
+metadata:
+  name: nginx-service # Nome do nosso Service.
+spec:
+  type: NodePort # Esse tipo nos ajuda a criar uma porta estática para a comunicação com os pods
+  ports:
+  - port: 80 # A porta que será exposta pelo serviço.
+    targetPort: 80 # A porta do container que vai receber as chamadas.
+    nodePort: 30080 # A porta que será aberta em cada nó do cluster para acesso externo.
+  selector:
+    app: nginx # O seletor vai procurar os pods com a tag app: nginx

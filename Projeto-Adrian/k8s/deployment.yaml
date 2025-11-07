@@ -1,0 +1,20 @@
+apiVersion: apps/v1 # Versão da API do Kubernetes para Deployments.
+kind: Deployment # Define o tipo de objeto como Deployment.
+metadata:
+  name: trabaio # Nome do Deployment (para a aplicação 'trabaio').
+spec:
+  replicas: 1 # Quantidade de réplicas (pods) desejadas.
+  selector: # Seletor para encontrar os pods que este Deployment gerencia.
+    matchLabels:
+      app: trabaio # Corresponde aos pods com a etiqueta 'app: trabaio'.
+  template: # Modelo (template) para a criação dos pods.
+    metadata:
+      labels:
+        app: trabaio # Etiqueta aplicada aos pods criados.
+    spec: # Especificação dos containers dentro do pod.
+      containers:
+        - name: trabaio # Nome do container.
+          image: trabaio:latest # Imagem Docker a ser usada.
+          imagePullPolicy: Never # Define que a imagem nunca deve ser baixada (usar apenas a local).
+          ports:
+          - containerPort: 3123 # Porta que o container expõe.
